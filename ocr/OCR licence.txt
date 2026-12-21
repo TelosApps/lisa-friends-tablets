@@ -1,0 +1,2 @@
+The OCR in LISA PDF uses Tesseract.js, tesseract.js-core and Tesseract (Apache License 2.0, https://www.apache.org/licenses/LICENSE-2.0)
+and the Tesseract English trained data (Apache License 2.0). https://github.com/naptha/tesseract.js
