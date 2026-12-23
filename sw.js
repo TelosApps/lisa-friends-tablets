@@ -1,6 +1,6 @@
 /* LISA PDF offline helper (tablet/web copy). Keeps the app on the device so it opens with no internet.
    Only LISA's own files are kept; anything else, such as Tim's on/off list, always goes to the internet. */
-const CACHE='lisa-pdf-3.0.8-ee969ef9';
+const CACHE='lisa-pdf-3.0.9-4277083f';
 const FILES=['./','index.html','manifest.webmanifest','icon-192.png','icon-512.png','icon-maskable-512.png','apple-touch-icon.png'];
 // 2.4.0: the OCR engine (ocr/…, about 8 MB) is kept in its own store that survives new versions, so it is only
 // downloaded again when the engine itself changes (OCRV). The fast engine and the words file are fetched in the
