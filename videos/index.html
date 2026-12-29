@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><link rel="icon" href="../icon-192.png">
+<title>LISA how-to videos</title>
+<meta name="description" content="Short how-to videos for LISA, the pen-first PDF app: see it on the real screen, with a voice.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<style>
+:root{color-scheme:dark;--navy:#0b1440;--deep:#070d2b;--panel:#13205a;--line:#2a3a80;--gold:#f7c24a;--ink:#f2f5ff;--soft:#c3cdec}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--navy);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+header{background:var(--deep);border-bottom:2px solid var(--gold)}
+.in{max-width:1320px;margin:auto;padding-inline:max(16px,3vw)}
+header .in{display:flex;align-items:center;gap:20px;padding-block:14px}
+.logo{flex:none;line-height:0}.logo svg{height:46px;width:auto;display:block}
+h1{margin:0;font-size:clamp(22px,3vw,30px);line-height:1.1;font-weight:700;letter-spacing:-.02em}
+.beat{flex:1;height:44px;overflow:hidden}.beat svg{width:100%;height:100%;display:block}.beat path{fill:none;stroke:var(--gold);stroke-width:2.5;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+main{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:clamp(18px,2.4vw,36px);padding-block:clamp(16px,2.4vw,32px) 48px;align-items:start}
+#now{position:sticky;top:16px}
+video{display:block;width:100%;aspect-ratio:16/9;object-fit:contain;background:#000;border-radius:10px;box-shadow:0 14px 40px #0007}
+.about{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:flex-start;padding-top:16px}
+.about div{flex:1 1 280px}
+#title{margin:0;font-size:clamp(20px,2.4vw,28px);line-height:1.15;letter-spacing:-.02em}
+#line{margin:6px 0 0;color:var(--soft);max-width:62ch}
+#date{margin:4px 0 0;color:var(--soft);font-size:14px}
+#msg{flex-basis:100%;margin:0;color:var(--gold)}#msg:empty{display:none}
+button{font:inherit;color:inherit;cursor:pointer}
+#save{min-height:44px;padding:0 14px;border:1px solid #6f82cc;border-radius:10px;background:none;color:var(--soft);font-size:15px}
+.screen{position:relative}
+#play{position:absolute;inset:0;margin:auto;width:max-content;height:72px;padding:0 34px 0 28px;border:0;border-radius:36px;background:var(--gold);color:#1a1503;font-size:24px;font-weight:700;display:flex;align-items:center;gap:14px;box-shadow:0 8px 30px #000a}#play[hidden]{display:none}
+#play svg{width:24px;height:28px;fill:currentColor}
+#save[hidden]{display:none}#save:disabled{opacity:.6;cursor:default}
+:focus-visible{outline:3px solid #fff;outline-offset:2px}
+section+section{margin-top:22px}
+h2{margin:0 0 8px;font-size:18px;color:var(--gold);font-weight:700}
+.v{display:grid;grid-template-columns:132px minmax(0,1fr);gap:14px;align-items:center;width:100%;text-align:left;padding:8px;border:0;border-radius:10px;background:none}
+.v:hover{background:var(--panel)}.v[aria-current=true]{background:var(--panel);box-shadow:inset 0 0 0 2px var(--gold)}
+.pic{position:relative;display:block}.pic img{display:block;width:100%;aspect-ratio:16/9;object-fit:contain;border-radius:6px;background:var(--deep)}
+.pic span{position:absolute;right:5px;bottom:5px;padding:1px 6px;border-radius:4px;background:#050a22e6;font-size:13px;font-weight:600;font-variant-numeric:tabular-nums}
+.v strong{display:block;font-weight:600;line-height:1.3}
+@media(max-width:860px){main{grid-template-columns:minmax(0,1fr)}#now{position:static}.beat{display:none}.v{grid-template-columns:150px minmax(0,1fr)}}
+@media(max-width:420px){.v{grid-template-columns:118px minmax(0,1fr)}}
+</style></head><body>
+<header><div class="in"><div class="logo" role="img" aria-label="LISA"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -969 2085 980" aria-hidden="true"><g id="LISA"><path id="LISA-L" fill="#E9EEF8" d="M0 0H476.56V-140.62H172.36V-727.54H0Z"/><path id="LISA-i-pen-body" fill="#E9EEF8" d="M304.2 -727.54H476.56V-340.57L426.58 -235.6H354.18L304.2 -340.57Z"/><path id="LISA-i-pen-tip" fill="#F7C24A" d="M354.18 -235.6H426.58L390.38 -159.58Z"/><circle id="LISA-i-dot" fill="#F7C24A" cx="390.38" cy="-874.05" r="94.8"/><path id="LISA-S" fill="#E9EEF8" d="M823.81 9.77C1003.98 9.77 1111.41 -72.75 1111.41 -210.94C1111.41 -327.15 1029.86 -397.46 889.24 -428.22L826.25 -442.87C761.31 -457.52 718.83 -479 718.83 -523.93C718.83 -564.45 754.47 -594.24 823.32 -594.24C892.66 -594.24 931.23 -563.48 936.11 -510.74H1101.64C1099.69 -645.51 992.27 -737.3 823.81 -737.3C658.77 -737.3 540.61 -646.97 540.61 -512.21C540.61 -402.83 616.78 -339.84 742.27 -311.04L819.41 -292.97C899 -274.9 937.09 -252.93 937.09 -211.43C937.09 -165.04 893.14 -133.3 821.86 -133.3C743.24 -133.3 691 -169.43 687.09 -240.23H521.56C524.49 -72.27 641.68 9.77 823.81 9.77Z"/><path id="LISA-A" fill="#E9EEF8" d="M1123.41 0H1314.81L1362.18 -154.79H1604.36L1653.68 0H1847.04L1597.04 -727.54H1366.08ZM1402.7 -286.62 1412.47 -317.87C1436.39 -400.39 1457.88 -492.19 1479.85 -590.33C1503.29 -492.68 1527.21 -400.88 1552.61 -317.87L1562.37 -286.62Z"/></g><rect id="square-period" fill="#E9EEF8" x="1902.04" y="-170" width="170" height="170"/><g id="5in1"><path id="5in1-5" fill="#F7C24A" d="M2086.87 -314.82C2086.87 -357.49 2058.82 -386.73 2019.66 -386.73C1982.34 -386.73 1955.72 -360.89 1955.72 -325.78C1955.72 -308.95 1962.5 -294.33 1971.9 -287.41V-286.37L1922.7 -291.46V-376.02H1889.82V-258.44L1991.87 -249.05L1998.13 -284.8C1990.43 -290.81 1985.34 -302.42 1985.34 -314.04C1985.34 -334 1999.83 -348.1 2020.58 -348.1C2041.2 -348.1 2055.29 -334.26 2055.29 -314.82C2055.29 -298.11 2044.98 -284.54 2029.71 -283.76V-245C2062.99 -245.78 2086.87 -274.88 2086.87 -314.82Z"/><path id="5in1-i" fill="#F7C24A" d="M2084.26 -413.02V-452.17H1938.36V-413.02ZM1919.31 -432.6C1919.31 -444.34 1910.43 -454.13 1899.21 -454.13C1888.12 -454.13 1879.11 -444.34 1879.11 -432.6C1879.11 -420.72 1888.12 -411.07 1899.21 -411.07C1910.43 -411.07 1919.31 -420.72 1919.31 -432.6Z"/><path id="5in1-n" fill="#F7C24A" d="M1999.83 -521.93C1980.51 -521.93 1969.29 -533.55 1969.29 -550.25C1969.29 -566.69 1980.12 -576.61 1998.26 -576.61H2084.26V-615.76H1991.48C1957.28 -615.76 1936.53 -595.93 1936.53 -565.65C1936.53 -543.2 1948.15 -528.46 1968.51 -520.23L1938.36 -519.71V-482.78H2084.26V-521.93Z"/><path id="5in1-1" fill="#F7C24A" d="M1889.82 -727.54V-684.86L1919.96 -641.93H1956.37L1924.92 -686.43V-687.74H2084.26V-727.54Z"/></g></svg></div><h1>How-to videos</h1>
+<div class="beat" aria-hidden="true"><svg viewBox="0 0 1000 80" preserveAspectRatio="none"><path d="M0 42H620L634 34L648 42H680L696 8L718 76L736 42H780L794 32L808 42H1000"/></svg></div></div></header>
+<main class="in">
+<div id="now"><div class="screen"><video id="player" controls playsinline preload="metadata"></video><button id="play" type="button"><svg viewBox="0 0 24 28" aria-hidden="true"><path d="M1 1v26l22-13z"/></svg>Play</button></div>
+<div class="about"><div><h2 id="title" style="color:inherit"></h2><p id="line"></p><p id="date"></p></div><button id="save" type="button" hidden>Save a copy</button><p id="msg" role="status"></p></div></div>
+<nav id="list" aria-label="All videos"></nav>
+</main>
+<script>
+{
+const VIDEOS=[
+ {
+  "name": "tour",
+  "topic": "Start here",
+  "title": "Tour of the main screen",
+  "line": "A pen goes round the screen and shows what each button does.",
+  "secs": 153,
+  "date": "2026-12-28",
+  "file": "LISA how-to - Tour of the main screen.mp4"
+ },
+ {
+  "name": "find-a-file",
+  "topic": "Start here",
+  "title": "Find a file on your home page",
+  "line": "Sort your files, star the ones you need, or type part of a name.",
+  "secs": 35,
+  "date": "2026-12-28",
+  "file": "LISA how-to - Find a file on your home page.mp4"
+ },
+ {
+  "name": "fillable",
+  "topic": "Forms",
+  "title": "Make a form your customer can fill in",
+  "line": "From Word, or from a PDF you already have: boxes to type in, a list to pick from, a total that adds up, and the answers in Excel.",
+  "secs": 186,
+  "date": "2026-12-28",
+  "file": "LISA how-to - Make a form your customer can fill in.mp4"
+ },
+ {
+  "name": "send-form",
+  "topic": "Forms",
+  "title": "Send a form for signing",
+  "line": "One email for each customer, many returned forms brought in at once, who is late, and every answer in one Excel file.",
+  "secs": 185,
+  "date": "2026-12-28",
+  "file": "LISA how-to - Send a form for signing.mp4"
+ },
+ {
+  "name": "password",
+  "topic": "Forms",
+  "title": "Put a password on a PDF",
+  "line": "Only the people you give the password to can open the file.",
+  "secs": 72,
+  "date": "2026-12-28",
+  "file": "LISA how-to - Put a password on a PDF.mp4"
+ },
+ {
+  "name": "change-words",
+  "topic": "Words in a PDF",
+  "title": "Change the words in a PDF",
+  "line": "For a PDF with real words in it: double tap a word and type the new one.",
+  "secs": 27,
+  "date": "2026-12-27",
+  "file": "LISA how-to - Change the words in a PDF.mp4"
+ },
+ {
+  "name": "cover-words",
+  "topic": "Words in a PDF",
+  "title": "Cover old words and type over them",
+  "line": "For a scanned page: put white-out over the old words and type new ones in their place.",
+  "secs": 75,
+  "date": "2026-12-28",
+  "file": "LISA how-to - Cover old words and type over them.mp4"
+ },
+ {
+  "name": "black-out",
+  "topic": "Words in a PDF",
+  "title": "Black out private words",
+  "line": "Take a name or a phone number out of the saved PDF for good.",
+  "secs": 36,
+  "date": "2026-12-24",
+  "file": "LISA how-to - Black out private words.mp4"
+ },
+ {
+  "name": "read-scan",
+  "topic": "Words in a PDF",
+  "title": "Read a scanned page",
+  "line": "LISA reads the words on a scan, so you can search, copy and highlight them.",
+  "secs": 62,
+  "date": "2026-12-28",
+  "file": "LISA how-to - Read a scanned page.mp4"
+ },
+ {
+  "name": "comments",
+  "topic": "Notes and comments",
+  "title": "Comments and sticky notes",
+  "line": "Comment boxes with a pointer, small sticky notes, and one list of every comment.",
+  "secs": 80,
+  "date": "2026-12-28",
+  "file": "LISA how-to - Comments and sticky notes.mp4"
+ },
+ {
+  "name": "sign",
+  "topic": "Signatures and logos",
+  "title": "Draw and save your signature",
+  "line": "Sign once with your pen, then use it on any page.",
+  "secs": 27,
+  "date": "2026-12-24",
+  "file": "LISA how-to - Draw and save your signature.mp4"
+ },
+ {
+  "name": "sign-picture",
+  "topic": "Signatures and logos",
+  "title": "Signature picture with a clear background",
+  "line": "Upload a picture of your signature, and LISA clears the white.",
+  "secs": 25,
+  "date": "2026-12-24",
+  "file": "LISA how-to - Signature picture with a clear background.mp4"
+ },
+ {
+  "name": "logo",
+  "topic": "Signatures and logos",
+  "title": "Put your logo in the library",
+  "line": "Save your logo once, then place it in any document.",
+  "secs": 36,
+  "date": "2026-12-28",
+  "file": "LISA how-to - Put your logo in the library.mp4"
+ },
+ {
+  "name": "your-library",
+  "topic": "Signatures and logos",
+  "title": "Your library",
+  "line": "Ready stamps, your own pictures and drawings, folders and search, for use in every document.",
+  "secs": 68,
+  "date": "2026-12-28",
+  "file": "LISA how-to - Your library.mp4"
+ },
+ {
+  "name": "pages-tour",
+  "topic": "Pages",
+  "title": "Tour of the Pages screen",
+  "line": "Every button: make the pages bigger, move, combine, turn, add slides and lined paper, change the paper, delete.",
+  "secs": 160,
+  "date": "2026-12-27",
+  "file": "LISA how-to - Tour of the Pages screen.mp4"
+ },
+ {
+  "name": "page-numbers",
+  "topic": "Pages",
+  "title": "Page numbers, headers and footers",
+  "line": "Add all three to every page at once.",
+  "secs": 44,
+  "date": "2026-12-24",
+  "file": "LISA how-to - Page numbers, headers and footers.mp4"
+ },
+ {
+  "name": "move-pages",
+  "topic": "Pages",
+  "title": "Move your pages",
+  "line": "Drag pages into the right order, or use the buttons.",
+  "secs": 27,
+  "date": "2026-12-24",
+  "file": "LISA how-to - Move your pages.mp4"
+ },
+ {
+  "name": "photo-background",
+  "topic": "Pictures",
+  "title": "Remove the background from a photo",
+  "line": "Keep the thing, clear what is behind it, and lay it over other marks.",
+  "secs": 89,
+  "date": "2026-12-27",
+  "file": "LISA how-to - Remove the background from a photo.mp4"
+ },
+ {
+  "name": "photo-in-shape",
+  "topic": "Pictures",
+  "title": "Put a photo inside a shape",
+  "line": "Cut a photo to a circle, a star or any shape, and lay it over other things.",
+  "secs": 72,
+  "date": "2026-12-27",
+  "file": "LISA how-to - Put a photo inside a shape.mp4"
+ },
+ {
+  "name": "make-vector",
+  "topic": "Pictures",
+  "title": "Make a vector from a scanned drawing",
+  "line": "Every button in the Make vector window, saving it for other programs, and putting it on your page.",
+  "secs": 160,
+  "date": "2026-12-28",
+  "file": "LISA how-to - Make a vector from a scanned drawing.mp4"
+ },
+ {
+  "name": "right-buttons-1",
+  "topic": "Buttons on the right",
+  "title": "Buttons on the right 1, turn, flip and line up",
+  "line": "Flip, snap level, nudge and turn, the line-up buttons, group and lock.",
+  "secs": 99,
+  "date": "2026-12-27",
+  "file": "LISA how-to - Buttons on the right 1, turn, flip and line up.mp4"
+ },
+ {
+  "name": "right-buttons-2",
+  "topic": "Buttons on the right",
+  "title": "Buttons on the right 2, lines and their ends",
+  "line": "Colour, thickness, dashes, arrows and bars, joining lines, Swap, and flowchart lines.",
+  "secs": 99,
+  "date": "2026-12-27",
+  "file": "LISA how-to - Buttons on the right 2, lines and their ends.mp4"
+ },
+ {
+  "name": "right-buttons-3",
+  "topic": "Buttons on the right",
+  "title": "Buttons on the right 3, front and back, copy and save",
+  "line": "What lies on top, copies, Copy look, your library, and saving for other programs.",
+  "secs": 97,
+  "date": "2026-12-27",
+  "file": "LISA how-to - Buttons on the right 3, front and back, copy and save.mp4"
+ },
+ {
+  "name": "colours",
+  "topic": "Buttons on the right",
+  "title": "Colours for lines, fills, words and boxes",
+  "line": "Pick a colour, make it see-through, mix your own, type R G B or C M Y K, and use the eyedropper.",
+  "secs": 110,
+  "date": "2026-12-28",
+  "file": "LISA how-to - Colours for lines, fills, words and boxes.mp4"
+ },
+ {
+  "name": "nodes-and-vectors",
+  "topic": "Drawings and charts",
+  "title": "Everything about nodes",
+  "line": "Move, bend, smooth and straighten, several nodes at once, open and join shapes, Combine and Break apart, letters and drawings.",
+  "secs": 301,
+  "date": "2026-12-29",
+  "file": "LISA how-to - Everything about nodes.mp4"
+ },
+ {
+  "name": "scan-to-drawing",
+  "topic": "Drawings and charts",
+  "title": "Turn a scanned drawing into one you can change",
+  "line": "Trace a scan of a technical drawing, set its real size, then resize, move, round and copy the pieces.",
+  "secs": 127,
+  "date": "2026-12-28",
+  "file": "LISA how-to - Turn a scanned drawing into one you can change.mp4"
+ },
+ {
+  "name": "measure",
+  "topic": "Drawings and charts",
+  "title": "Measure and label",
+  "line": "A line, a circle and a curve, each with a name in one list.",
+  "secs": 80,
+  "date": "2026-12-24",
+  "file": "LISA how-to - Measure and label.mp4"
+ },
+ {
+  "name": "turn",
+  "topic": "Drawings and charts",
+  "title": "Turn a shape",
+  "line": "By hand, or to an exact angle.",
+  "secs": 28,
+  "date": "2026-12-24",
+  "file": "LISA how-to - Turn a shape.mp4"
+ },
+ {
+  "name": "join-lines",
+  "topic": "Drawings and charts",
+  "title": "Break, join and fill with nodes",
+  "line": "Open a shape, join two lines or two shapes, let go of a wrong node, close it and fill it.",
+  "secs": 112,
+  "date": "2026-12-27",
+  "file": "LISA how-to - Break, join and fill with nodes.mp4"
+ },
+ {
+  "name": "shape-nodes",
+  "topic": "Drawings and charts",
+  "title": "Reshape any shape with nodes",
+  "line": "Nodes on and off, smooth curves, sharp points and round corners, on any shape.",
+  "secs": 100,
+  "date": "2026-12-29",
+  "file": "LISA how-to - Reshape any shape with nodes.mp4"
+ },
+ {
+  "name": "flowchart",
+  "topic": "Drawings and charts",
+  "title": "Make a flowchart with Yes and No branches",
+  "line": "Type the steps, join the No branch back to the Yes branch, and change the shape or colour of one box.",
+  "secs": 107,
+  "date": "2026-12-28",
+  "file": "LISA how-to - Make a flowchart with Yes and No branches.mp4"
+ },
+ {
+  "name": "pen-boxes",
+  "topic": "Pen and touch",
+  "title": "Use the pen to fill in any box",
+  "line": "Tap a box, write anywhere on the page, sign, use the strip, and show or hide the keyboard.",
+  "secs": 88,
+  "date": "2026-12-27",
+  "file": "LISA how-to - Use the pen to fill in any box.mp4"
+ },
+ {
+  "name": "keyboard",
+  "topic": "Pen and touch",
+  "title": "Move the keyboard",
+  "line": "Drag LISA's keyboard out of the way, or make it smaller.",
+  "secs": 26,
+  "date": "2026-12-24",
+  "file": "LISA how-to - Move the keyboard.mp4"
+ },
+ {
+  "name": "advert",
+  "topic": "Advertising",
+  "title": "LISA 5in1 advertising video",
+  "line": "Sample 10, with the pen logo: 5 apps. 1 pen. 1 price. Done.",
+  "secs": 215,
+  "date": "2026-12-26",
+  "file": "LISA 5in1 - advertising video, sample 10.mp4"
+ },
+ {
+  "name": "why-lisa",
+  "topic": "Advertising",
+  "title": "Why LISA",
+  "line": "Sample 2: five good reasons, for people who don't have LISA yet. Reason 5 is now the easy graphic editor.",
+  "secs": 76,
+  "date": "2026-12-28",
+  "file": "LISA 5in1 - Why LISA, sample 2.mp4"
+ },
+ {
+  "name": "teaser",
+  "topic": "Advertising",
+  "title": "LinkedIn teaser",
+  "line": "Sample 3: a short square video for LinkedIn.",
+  "secs": 57,
+  "date": "2026-12-26",
+  "file": "LISA 5in1 - LinkedIn teaser, sample 3.mp4"
+ }
+];
+const $=i=>document.getElementById(i),P=$('player');let cur=null,saver=null,job=null,timer=0,copy='';
+const len=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+const OLD={'word-form':'fillable'},byName=n=>VIDEOS.find(v=>v.name===(OLD[n]||n));
+function show(v,play){
+ $('msg').textContent='';
+ if(cur!==v){cur=v;P.poster='pictures/'+v.name+'.jpg';stop();P.src='videos/'+v.name+'.mp4';$('play').hidden=false;
+  $('title').textContent=v.title;$('line').textContent=v.line;
+  $('date').textContent='Updated '+new Date(v.date+'T12:00').toLocaleDateString('en-CA',{month:'long',day:'numeric',year:'numeric'});
+  document.querySelectorAll('.v').forEach(b=>b.setAttribute('aria-current',b.dataset.n===v.name))}
+ if(play){start();if(P.getBoundingClientRect().top<0||innerWidth<=860)$('now').scrollIntoView({block:'start'})}
+}
+for(const t of [...new Set(VIDEOS.map(v=>v.topic))]){
+ const s=document.createElement('section'),h=document.createElement('h2');h.textContent=t;s.append(h);
+ for(const v of VIDEOS.filter(v=>v.topic===t)){
+  const b=document.createElement('button');b.type='button';b.className='v';b.dataset.n=v.name;
+  const p=document.createElement('span'),i=new Image(),d=document.createElement('span'),n=document.createElement('strong');
+  p.className='pic';i.loading='lazy';i.alt='';i.src='pictures/'+v.name+'.jpg';d.textContent=len(v.secs);p.append(i,d);n.textContent=v.title;b.append(p,n);
+  b.onclick=()=>{show(v,true);if(location.hash!=='#'+v.name)location.hash=v.name};s.append(b)}
+ $('list').append(s)}
+function stop(){clearTimeout(timer);job?.abort();job=null;if(copy){URL.revokeObjectURL(copy);copy=''}}
+function start(){
+ $('play').hidden=true;P.play().catch(()=>{if(P.paused&&!job&&!P.error)$('play').hidden=false});
+ clearTimeout(timer);if(!copy)timer=setTimeout(()=>{if(P.readyState<2)whole()},3000)}
+async function whole(){
+ if(job||copy)return;const v=cur,j=job=new AbortController();clearTimeout(timer);$('play').hidden=true;
+ try{const res=await fetch('videos/'+v.name+'.mp4',{signal:j.signal});if(!res.ok)throw Error('file '+res.status);
+  const rd=res.body.getReader(),L=[];let n=0;for(;;){const{done,value}=await rd.read();if(done)break;L.push(value);n+=value.length;$('msg').textContent='Getting the video ready: '+(n/1e6).toFixed(1)+' MB'}
+  if(job!==j)return;copy=URL.createObjectURL(new Blob(L,{type:'video/mp4'}));job=null;P.src=copy;$('msg').textContent='';
+  P.play().catch(()=>{$('play').hidden=false;$('msg').textContent='Ready. Tap Play.'})}
+ catch(e){if(job!==j)return;job=null;fail(e.message)}}
+function fail(why){$('play').hidden=true;$('msg').textContent='This window cannot play the video ('+why+'). Open this page in Chrome or Edge: ';const a=document.createElement('a');a.href=a.textContent='https://telosapps.github.io/lisa-friends-tablets/videos/';a.target='_blank';a.rel='noopener';a.style.color='inherit';$('msg').append(a)}
+$('play').onclick=start;
+P.addEventListener('playing',()=>{clearTimeout(timer);$('play').hidden=true;if(!job)$('msg').textContent=''});
+P.addEventListener('error',()=>{if(copy)fail('player '+(P.error?.code||'?'));else whole()});
+addEventListener('hashchange',()=>{const v=byName(location.hash.slice(1));if(v&&v!==cur)show(v,false)});
+show(byName(location.hash.slice(1))||VIDEOS[0],false);
+$('save').hidden=false;$('save').onclick=()=>{const a=document.createElement('a');a.href='videos/'+cur.name+'.mp4';a.download=cur.file;a.click()};
+}
+</script>
+</body></html>
