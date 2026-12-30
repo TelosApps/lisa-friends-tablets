@@ -1,6 +1,6 @@
 /* LISA PDF offline helper (tablet/web copy). Keeps the app on the device so it opens with no internet.
    Only LISA's own files are kept; anything else, such as Tim's on/off list, always goes to the internet. */
-const CACHE='lisa-pdf-3.16.1-3a970e8d';
+const CACHE='lisa-pdf-3.16.2-b47225c2';
 const FILES=['./','index.html','manifest.webmanifest','icon-192.png','icon-512.png','icon-maskable-512.png','apple-touch-icon.png'];
 // 2.4.0: the OCR engine (ocr/…, about 8 MB) is kept in its own store that survives new versions, so it is only
 // downloaded again when the engine itself changes (OCRV). The fast engine and the words file are fetched in the
@@ -12,6 +12,7 @@ self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.
 self.addEventListener('fetch',e=>{
   const r=e.request,u=new URL(r.url);
   if(r.method!=='GET'||u.origin!==location.origin)return;
+  if(u.pathname.includes('/videos/'))return;   // 3.16.2: the how-to videos beside the tablet version are their own page
   const name=u.pathname.slice(u.pathname.lastIndexOf('/')+1)||'./';
   const oi=OCRF.findIndex(f=>u.pathname.endsWith('/'+f));
   if(oi>=0){e.respondWith(caches.open(OCRV).then(async c=>{const hit=await c.match(OCRF[oi]);if(hit)return hit;
